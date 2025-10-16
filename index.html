@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Globus — Магазин</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== HEADER ===== -->
+  <div class="header all">
+    <div class="logo">
+      <img src="./img/logo.png" class="logo-img" />
+      <input type="text" placeholder="Найти товар..." class="logo-input" />
+    </div>
+
+    <div class="catalog">
+      <button class="catalog-btn" id="catalogBtn">☰ Каталог</button>
+
+      <div class="menu-item" id="favoriteBtn" title="Показать избранное">
+        <img src="./img/heart.png" alt="избранное" class="heart" />
+        <span class="favorite-count">0</span><br />
+        <span>Избранное</span>
+      </div>
+
+      <div class="menu-item" id="cartBtn" style="cursor:pointer">
+        <img src="./img/delivery.png" alt="корзина" class="cart" />
+        <span class="cart-count">0</span><br />
+        <span>Корзина</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== КАТАЛОГ ===== -->
+  <div id="catalogModal">
+    <button class="category-item" data-category="Все">Все товары</button>
+    <button class="category-item" data-category="Фрукты">Фрукты</button>
+    <button class="category-item" data-category="Молочные">Молочные</button>
+    <button class="category-item" data-category="Напитки">Напитки</button>
+    <button class="category-item" data-category="Снеки">Снеки</button>
+  </div>
+
+  <!-- ===== КОНТЕНТ ===== -->
+  <div class="product all">
+    <div id="productContainer" class="pro"></div>
+    <div id="favoriteContainer" class="pro hidden" style="margin-top:20px"></div>
+  </div>
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО КОРЗИНЫ ===== -->
+  <div class="cart-modal-overlay" id="cartModalOverlay">
+    <div class="cart-modal">
+      <button class="close-btn" id="closeCartBtn">×</button>
+      <h2>🛒 Ваша Корзина</h2>
+      <div class="cart-items-container"></div>
+      <div class="cart-total">Общая сумма: <span id="cartTotalPrice">0</span> сом</div>
+      <button class="checkout-btn">Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer all">
+    <p class="footer-text">Мы рады представить вам наше удобное приложение, которое сделает ваш шопинг еще более приятным.</p>
+    <div class="footer-bottom">
+      <div class="footer1"><img src="./img/logo.png" alt="logo" /></div>
+      <div class="footer2">
+        <p>📞 +996 (501) 910660<br>✉️ globus.shop@gmail.com</p>
+      </div>
+      <div class="footer3">
+        <a href="#"><img src="./img/in.avif" alt="inst" /></a>
+        <a href="#"><img src="./img/face.png" alt="fb" /></a>
+        <a href="#"><img src="./img/w.jpg" alt="wa" /></a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>

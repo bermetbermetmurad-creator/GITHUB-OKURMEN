@@ -1,0 +1,339 @@
+/* === БАЗОВЫЕ НАСТРОЙКИ === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #fafafa;
+  color: #222;
+}
+.all {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* === HEADER === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-img {
+  width: 200px;
+  height: auto;
+  object-fit: contain;
+}
+.logo-input {
+  width: 300px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  transition: border 0.2s ease;
+}
+.logo-input:focus {
+  border: 1px solid #2f8f46;
+  outline: none;
+}
+.catalog {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.catalog-btn {
+  background: #2f8f46;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.catalog-btn:hover {
+  background: #26753c;
+}
+.menu-item {
+  cursor: pointer;
+  text-align: center;
+  font-size: 13px;
+  position: relative;
+}
+.menu-item img {
+  width: 30px;
+  height: 30px;
+}
+.cart-count,
+.favorite-count {
+  background: #2f8f46;
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  position: absolute;
+  top: -6px;
+  right: 10px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* === КАТАЛОГ === */
+#catalogModal {
+  position: fixed;
+  left: 20px;
+  top: 80px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 10px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  z-index: 60;
+  display: none;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+#catalogModal.open {
+  display: block;
+}
+#catalogModal .category-item {
+  display: block;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #2f8f46;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+#catalogModal .category-item:hover {
+  background: #2f8f46;
+  color: #fff;
+  padding-left: 28px;
+}
+
+/* === ТОВАРЫ === */
+.product {
+  padding: 28px 20px;
+}
+.pro {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.pro-card {
+  background: #fff;
+  border: 2px solid #e3e3e3;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.pro-card:hover {
+  transform: translateY(-4px);
+  border-color: #2f8f46;
+}
+.pro-img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.pro-title {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.pro-price {
+  color: #2f8f46;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.pro-gramm {
+  color: #777;
+  font-size: 13px;
+}
+.pro-btn {
+  display: block;
+  margin: 10px auto 0;
+  background: #2f8f46;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pro-btn:hover {
+  background: #26753c;
+  transform: scale(1.05);
+}
+
+/* === ИЗБРАННОЕ === */
+.favorite-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: transform 0.14s, filter 0.14s;
+}
+.favorite-icon.active {
+  filter: drop-shadow(0 0 4px #ff6b6b);
+  transform: scale(1.1);
+}
+
+/* === МОДАЛЬНОЕ ОКНО КОРЗИНЫ === */
+.cart-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+.cart-modal {
+  background: #fff;
+  padding: 24px;
+  border-radius: 20px;
+  width: 420px;
+  max-height: 80vh;
+  overflow: auto;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border: 2px solid #2f8f46;
+}
+.cart-modal h2 {
+  text-align: center;
+  margin-bottom: 12px;
+  color: #2f8f46;
+}
+.close-btn {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #777;
+}
+.cart-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+.cart-item:hover {
+  background: #f7fff9;
+}
+.cart-item img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+.quantity-minus,
+.quantity-plus {
+  background: #2f8f46;
+  color: #fff;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+.remove-item-btn {
+  border: none;
+  background: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+}
+.cart-total {
+  text-align: right;
+  font-weight: 700;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #2f8f46;
+}
+.checkout-btn {
+  width: 100%;
+  margin-top: 16px;
+  background: linear-gradient(135deg, #2f8f46, #3dbb61);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.checkout-btn:hover {
+  transform: scale(1.04);
+}
+
+/* === FOOTER === */
+.footer {
+  background: #ffffff;
+  border-top: 2px solid #e0e0e0;
+  padding: 40px 20px;
+  margin-top: 60px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+.footer-text {
+  font-size: 16px;
+  color: #2f8f46;
+  margin-bottom: 25px;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+.footer1 img {
+  width: 120px;
+}
+.footer2 p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.footer3 a img {
+  width: 34px;
+  height: 34px;
+  margin-left: 14px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, opacity 0.2s;
+}
+.footer3 a img:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+@media (max-width: 700px) {
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
